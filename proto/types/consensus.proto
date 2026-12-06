@@ -18,6 +18,10 @@ import "proto/types/endorsement.proto";
 message BlockProposal {
     Block block = 1;
     repeated Endorsement endorsements = 2;
+    repeated bytes pqEndorsements = 3;
+    uint32 round = 4;
+    uint32 polRound = 5;
+    bool hasPol = 6;
 }
 
 message ConsensusVote {
@@ -28,11 +32,15 @@ message ConsensusVote {
     }
     bytes blockHash = 1;
     Topic topic = 2;
+    uint32 round = 3;
 }
 
 message ConsensusMessage {
     uint64 height = 1;
     Endorsement endorsement = 2;
+    uint32 round = 3;
+    bytes pqEndorsement = 4;
+    bytes epochCheckpoint = 5;
     oneof msg {
         BlockProposal blockProposal = 100;
         ConsensusVote vote = 101;

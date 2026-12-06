@@ -350,6 +350,10 @@ message ActionCore {
     // Quantum-safe staking buckets (IIP-65)
     BindBucketGuard bindBucketGuard = 59;
     GuardedBucketOp guardedBucketOp = 60;
+    // Quantum-safe consensus candidate guard & finality checkpoints (IIP-66)
+    BindCandidateGuard bindCandidateGuard = 61;
+    GuardedCandidateOp guardedCandidateOp = 62;
+    SubmitEpochCheckpoint submitEpochCheckpoint = 63;
 
     PutPollResult putPollResult = 50;
   }
@@ -515,4 +519,65 @@ message GuardedBucketOp {
   bytes sponsor = 15;
   uint64 anchorHeight = 16;
   bytes anchorHash = 17;
+}
+
+// NewRootGuard carries an incoming cold root guard key and proof of possession (IIP-66).
+message NewRootGuard {
+  uint32 rootAlgID = 1;
+  bytes rootPubKey = 2;
+  bytes acceptSig = 3;
+}
+
+// CandidateRewardRouting specifies locked reward & commission routing for a guarded candidate (IIP-66).
+message CandidateRewardRouting {
+  bytes rewardAddress = 1;
+  uint32 blockCommissionBps = 2;
+  bool autoDeposit = 3;
+  uint64 autoDepositBucketIndex = 4;
+  uint32 epochCommissionBps = 5;
+}
+
+// BindCandidateGuard binds post-quantum cold root and consensus sub-root keys to a staking candidate (IIP-66).
+message BindCandidateGuard {
+  bytes candidateID = 1;
+  uint32 rootAlgID = 2;
+  bytes rootPubKey = 3;
+  bytes acceptSig = 4;
+  uint32 subRootAlgID = 5;
+  bytes consensusSubRootPK = 6;
+  bytes subRootAcceptSig = 7;
+  bool rewardRoutingLocked = 8;
+}
+
+// GuardedCandidateOp executes a cold-root-authorized candidate operation or subtree certificate publication (IIP-66).
+message GuardedCandidateOp {
+  bytes candidateID = 1;
+  uint64 generation = 2;
+  uint64 nonce = 3;
+  uint64 deadline = 4;
+  uint32 op = 5;
+  string name = 6;
+  bytes operatorAddress = 7;
+  bytes rewardAddress = 8;
+  bytes blsPubKey = 9;
+  bytes newOwner = 10;
+  NewRootGuard newRootGuard = 11;
+  uint64 selfStakeBucketIndex = 12;
+  uint32 deactivateOp = 13;
+  uint32 subRootAlgID = 14;
+  bytes consensusSubRootPK = 15;
+  bytes subRootAcceptSig = 16;
+  uint64 minSubtreeSeqFloor = 17;
+  bytes subtreeCert = 18;
+  CandidateRewardRouting rewardRouting = 19;
+  bytes sig = 20;
+  bytes sponsor = 21;
+  uint64 anchorHeight = 22;
+  bytes anchorHash = 23;
+  bytes blsPop = 24;
+}
+
+// SubmitEpochCheckpoint submits a 17-of-24 SLH-DSA EpochFinalityCheckpoint for on-chain anchoring (IIP-66).
+message SubmitEpochCheckpoint {
+  bytes checkpoint = 1;
 }

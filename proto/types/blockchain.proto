@@ -21,6 +21,8 @@ message BlockHeader {
   BlockHeaderCore core = 1;
   bytes producerPubkey = 2;
   bytes signature = 3;
+  bytes producerCandidateID = 4;
+  bytes pqSignature = 5;
 }
 
 message BlockHeaderCore {
@@ -42,6 +44,8 @@ message BlockHeaderCore {
 message BlockFooter {
   repeated Endorsement endorsements = 1;
   google.protobuf.Timestamp timestamp = 2;
+  repeated bytes pqEndorsements = 3;
+  bytes epochCheckpoint = 4;
 }
 
 // body of a block
