@@ -380,6 +380,15 @@ message ActionHash {
   bytes hash = 1;
 }
 
+// Per-frame execution outcome for an EIP-8141 Type 0x06 FrameTx (IIP-64).
+// status values: 0 = failed, 1 = succeeded, 2 = skipped.
+// Per EIP-8141, a frame that succeeded before a later frame reverted an atomic
+// batch retains status = 1 even though its state effects were rolled back.
+message FrameReceipt {
+  uint64 status = 1;
+  uint64 gasUsed = 2;
+}
+
 message Receipt {
   uint64 status = 1;
   uint64 blkHeight = 2;
@@ -392,6 +401,9 @@ message Receipt {
   uint64 blobGasUsed = 9;
   string blobGasPrice = 10;
   string effectiveGasPrice = 11;
+  // EIP-8141 Type 0x06 FrameTx fields (IIP-64, append-only; empty for non-FrameTx).
+  string payer = 12;
+  repeated FrameReceipt frameReceipts = 13;
 }
 
 message Log {
