@@ -402,6 +402,7 @@ message Receipt {
   string blobGasPrice = 10;
   string effectiveGasPrice = 11;
   // EIP-8141 Type 0x06 FrameTx fields (IIP-64, append-only; empty for non-FrameTx).
+  // payer is the canonical Bech32 io1... address string (part of consensus receipt hash; 0x hex is forbidden).
   string payer = 12;
   repeated FrameReceipt frameReceipts = 13;
 }

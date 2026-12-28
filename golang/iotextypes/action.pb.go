@@ -3811,6 +3811,7 @@ type Receipt struct {
 	BlobGasPrice       string `protobuf:"bytes,10,opt,name=blobGasPrice,proto3" json:"blobGasPrice,omitempty"`
 	EffectiveGasPrice  string `protobuf:"bytes,11,opt,name=effectiveGasPrice,proto3" json:"effectiveGasPrice,omitempty"`
 	// EIP-8141 Type 0x06 FrameTx fields (IIP-64, append-only; empty for non-FrameTx).
+	// Payer is the canonical Bech32 io1... address string (part of consensus receipt hash; 0x hex is forbidden).
 	Payer         string          `protobuf:"bytes,12,opt,name=payer,proto3" json:"payer,omitempty"`
 	FrameReceipts []*FrameReceipt `protobuf:"bytes,13,rep,name=frameReceipts,proto3" json:"frameReceipts,omitempty"`
 }
