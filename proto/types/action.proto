@@ -498,11 +498,16 @@ message NewGuard {
 
 // BindBucketGuard attaches a post-quantum guard key to a native bucket. It is
 // sent by the bucket owner; acceptSig is the new key's proof of possession.
+// Fields 5-8 carry an optional expiring Scenario 2 co-signer (IIP-65).
 message BindBucketGuard {
   uint64 bucketIndex = 1;
   uint32 algID = 2;
   bytes publicKey = 3;
   bytes acceptSig = 4;
+  uint32 coSignerAlgID = 5;
+  bytes coSignerPubKey = 6;
+  uint64 coSignerExpiryHeight = 7;
+  bytes coSignerAcceptSig = 8;
 }
 
 // GuardedBucketOp performs one operation on a guarded bucket. The sender only
@@ -510,6 +515,7 @@ message BindBucketGuard {
 // sponsor, when set, is the only sender allowed to submit the op. anchorHeight
 // and anchorHash name a recent block: the op is valid from that block until
 // deadline, and no later than anchorHeight plus the deadline window.
+// Fields 18-22 carry Scenario 2 expiring co-signer signatures and parameters (IIP-65).
 message GuardedBucketOp {
   uint64 bucketIndex = 1;
   uint64 generation = 2;
@@ -528,4 +534,9 @@ message GuardedBucketOp {
   bytes sponsor = 15;
   uint64 anchorHeight = 16;
   bytes anchorHash = 17;
+  bytes coSignerSig = 18;
+  uint32 coSignerAlgID = 19;
+  bytes coSignerPubKey = 20;
+  uint64 coSignerExpiryHeight = 21;
+  bytes coSignerAcceptSig = 22;
 }
