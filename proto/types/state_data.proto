@@ -99,4 +99,8 @@ message BucketGuard {
   uint64 generation = 3;
   uint64 nonce = 4;
   uint64 boundHeight = 5;
+  uint64 firstBoundHeight = 6;
+  uint32 coSignerAlgID = 7;
+  bytes coSignerPubKey = 8;
+  uint64 coSignerExpiryHeight = 9;
 }
